@@ -1,0 +1,20 @@
+package com.example.orderservice.client;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.servlet.function.EntityResponse;
+
+@Service
+public class InventoryServiceClient {
+
+    @Value("${inventory.service.url}")
+    private String inventoryServiceUrl;
+
+    public ResponseEntity<Void> updateInventory(Long eventId, Long ticketCount) {
+        RestTemplate restTemplate = new RestTemplate();
+        restTemplate.put(inventoryServiceUrl+"/event/"+eventId+"/capacity/" + ticketCount, null);
+        return ResponseEntity.ok().build();
+    }
+}

@@ -1,0 +1,32 @@
+# IntelliJ
+.idea/
+**/.idea/
+*.iml
+
+# Maven
+**/target/
+
+# Logs
+**/*.log
+**/logs/
+
+# Java
+**/*.class
+
+# Spring Boot
+**/spring.log
+
+# Environment
+.env
+.env.*
+**/application-local.properties
+**/application-secret.properties
+
+# Docker volumes
+volume-data/
+docker-data/
+**/volume-data/
+
+# OS files
+.DS_Store
+Thumbs.db
